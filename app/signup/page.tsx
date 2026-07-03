@@ -53,13 +53,13 @@ export default function SignupPage() {
     setSuccess(true);
     // Auto-login after signup
     await signIn("credentials", { email, password, redirect: false });
-    router.push("/shop");
+    router.push("/");
     router.refresh();
   };
 
   const handleGoogle = async () => {
     setGoogleLoading(true);
-    await signIn("google", { callbackUrl: "/shop" });
+    await signIn("google", { callbackUrl: "/" });
   };
 
   return (

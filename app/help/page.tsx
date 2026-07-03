@@ -66,12 +66,12 @@ export default function HelpPage() {
         </Link>
 
         <a
-          href="tel:08001234567"
+          href="tel:+447882762880"
           className="flex items-center gap-3 rounded-xl border border-gray-100 bg-white p-5 shadow-card transition-all hover:border-blue hover:bg-cream"
         >
           <div className="rounded-lg bg-green-50 p-2.5"><Phone size={20} className="text-green-500" /></div>
           <div>
-            <p className="font-semibold text-navy">0800 123 4567</p>
+            <p className="font-semibold text-navy">+44 7882762880</p>
             <p className="text-xs text-gray-500">Mon–Fri, 9am–5pm</p>
           </div>
         </a>

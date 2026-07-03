@@ -15,7 +15,7 @@ function ShopContent({ initialProducts }: { initialProducts: any[] }) {
   const searchQuery = (searchParams.get("search") || searchParams.get("q") || "").toLowerCase().trim();
   const maxPrice = Number(searchParams.get("price") ?? 100);
 
-  const isDefaultView = !category && !sub && !searchQuery && maxPrice === 100;
+  const isDefaultView = !category && !sub && !searchQuery;
 
   const filteredProducts = useMemo(() => {
     let result = initialProducts.filter((product: any) => {
@@ -30,7 +30,7 @@ function ShopContent({ initialProducts }: { initialProducts: any[] }) {
       return true;
     });
 
-    // In "All Deals" default view, only show a limited selection of products that are on sale
+    // In default view, only show a limited selection of products that are on sale
     if (isDefaultView) {
       result = result.filter(p => p.oldPrice).slice(0, 24);
     }
@@ -45,6 +45,8 @@ function ShopContent({ initialProducts }: { initialProducts: any[] }) {
     heading = getSubCategoryLabel(sub) || heading;
   } else if (category) {
     heading = getCategoryLabel(category) || heading;
+  } else if (maxPrice < 100) {
+    heading = `Deals under £${maxPrice}`;
   }
 
   return (

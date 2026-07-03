@@ -93,5 +93,5 @@ export default async function ProductPage({ params }: { params: { slug: string }
     take: 4
   });
 
-  return <ProductClient product={product} details={details} related={related} />;
+  return <ProductClient product={product as any} details={details} related={related as any} />;
 }

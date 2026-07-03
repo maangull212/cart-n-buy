@@ -1,0 +1,31 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[799],{7733:function(e,t,r){Promise.resolve().then(r.bind(r,5004))},5004:function(e,t,r){"use strict";r.r(t),r.d(t,{default:function(){return c}});var a=r(7437),n=r(2265),s=r(4392),l=r(2421);/**
+ * @license lucide-react v0.414.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */let o=(0,r(8030).Z)("CircleHelp",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3",key:"1u773s"}],["path",{d:"M12 17h.01",key:"p32p05"}]]),i=[{q:"How long does delivery take?",a:"Standard UK delivery takes 3–5 working days. Express delivery (1–2 working days) is available at checkout for an additional fee."},{q:"Is delivery really free?",a:"Yes! We offer free standard delivery on all orders over \xa335. Orders below \xa335 incur a flat \xa34.99 delivery fee."},{q:"How do I return an item?",a:"We offer a hassle-free 30-day returns policy. Simply contact us at admin@cartnbuy.uk with your order number and we'll arrange a return."},{q:"Are my payment details secure?",a:"Absolutely. All transactions are processed through a fully encrypted and PCI-compliant payment gateway. We never store your card details."},{q:"Can I change or cancel my order?",a:"Orders can be amended or cancelled within 1 hour of placing them. After that, the order enters processing and cannot be changed. Please contact us immediately if you need to make changes."},{q:"Do you ship internationally?",a:"Currently Cart N Buy ships within the United Kingdom only. We are working on expanding to Europe and beyond — stay tuned!"},{q:"What if my item arrives damaged?",a:"We're sorry to hear that! Please take a photo of the damage and email it to admin@cartnbuy.uk within 48 hours of delivery. We'll send a replacement or issue a full refund."},{q:"How do I track my order?",a:"Once your order is dispatched, you'll receive an email with a tracking link. You can also visit our Track Order page at any time."}];function d(e){let{q:t,a:r}=e,[o,i]=(0,n.useState)(!1);return(0,a.jsxs)("div",{className:"overflow-hidden rounded-xl border border-gray-100 bg-white shadow-card",children:[(0,a.jsxs)("button",{onClick:()=>i(!o),className:"flex w-full items-center justify-between px-6 py-4 text-left text-sm font-semibold text-navy hover:bg-cream transition-colors",children:[(0,a.jsx)("span",{children:t}),o?(0,a.jsx)(s.Z,{size:16,className:"text-blue shrink-0"}):(0,a.jsx)(l.Z,{size:16,className:"text-gray-400 shrink-0"})]}),o&&(0,a.jsx)("div",{className:"border-t border-gray-100 px-6 py-4 text-sm leading-relaxed text-gray-600",children:r})]})}function c(){return(0,a.jsxs)("div",{className:"mx-auto max-w-3xl px-4 py-16",children:[(0,a.jsxs)("div",{className:"mb-10 text-center",children:[(0,a.jsx)("div",{className:"mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue/10",children:(0,a.jsx)(o,{size:32,className:"text-blue"})}),(0,a.jsx)("h1",{className:"font-display text-3xl font-bold text-navy",children:"Frequently Asked Questions"}),(0,a.jsx)("p",{className:"mt-3 text-gray-500",children:"Everything you need to know about shopping with Cart N Buy."})]}),(0,a.jsx)("div",{className:"flex flex-col gap-3",children:i.map((e,t)=>(0,a.jsx)(d,{q:e.q,a:e.a},t))}),(0,a.jsxs)("div",{className:"mt-12 rounded-2xl bg-navy p-8 text-center text-white",children:[(0,a.jsx)("h2",{className:"font-display text-xl font-bold",children:"Still have questions?"}),(0,a.jsx)("p",{className:"mt-2 text-gray-300 text-sm",children:"Our support team is ready to help you out."}),(0,a.jsx)("a",{href:"/contact",className:"mt-4 inline-block rounded-xl bg-blue px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-blue/80",children:"Contact Us"})]})]})}},8030:function(e,t,r){"use strict";r.d(t,{Z:function(){return i}});var a=r(2265);/**
+ * @license lucide-react v0.414.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */let n=e=>e.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase(),s=function(){for(var e=arguments.length,t=Array(e),r=0;r<e;r++)t[r]=arguments[r];return t.filter((e,t,r)=>!!e&&r.indexOf(e)===t).join(" ")};/**
+ * @license lucide-react v0.414.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */var l={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"};/**
+ * @license lucide-react v0.414.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */let o=(0,a.forwardRef)((e,t)=>{let{color:r="currentColor",size:n=24,strokeWidth:o=2,absoluteStrokeWidth:i,className:d="",children:c,iconNode:u,...h}=e;return(0,a.createElement)("svg",{ref:t,...l,width:n,height:n,stroke:r,strokeWidth:i?24*Number(o)/Number(n):o,className:s("lucide",d),...h},[...u.map(e=>{let[t,r]=e;return(0,a.createElement)(t,r)}),...Array.isArray(c)?c:[c]])}),i=(e,t)=>{let r=(0,a.forwardRef)((r,l)=>{let{className:i,...d}=r;return(0,a.createElement)(o,{ref:l,iconNode:t,className:s("lucide-".concat(n(e)),i),...d})});return r.displayName="".concat(e),r}},2421:function(e,t,r){"use strict";r.d(t,{Z:function(){return a}});/**
+ * @license lucide-react v0.414.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */let a=(0,r(8030).Z)("ChevronDown",[["path",{d:"m6 9 6 6 6-6",key:"qrunsl"}]])},4392:function(e,t,r){"use strict";r.d(t,{Z:function(){return a}});/**
+ * @license lucide-react v0.414.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */let a=(0,r(8030).Z)("ChevronUp",[["path",{d:"m18 15-6-6-6 6",key:"153udz"}]])}},function(e){e.O(0,[971,23,744],function(){return e(e.s=7733)}),_N_E=e.O()}]);

@@ -1,11 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { ShieldCheck, Truck, RotateCcw, Lock } from "lucide-react";
+import { ShieldCheck, Truck, RotateCcw, Lock, Phone } from "lucide-react";
 import Logo from "@/components/Logo";
 import { CATEGORIES } from "@/constants/categories";
+import { useState } from "react";
 
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [subStatus, setSubStatus] = useState<"idle" | "loading" | "done">("idle");
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    setSubStatus("loading");
+    try {
+      await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+    } catch {}
+    setSubStatus("done");
+    setEmail("");
+  };
   return (
     <footer className="mt-12 border-t border-gray-100 bg-navy text-gray-400">
       {/* Trust badges */}
@@ -43,8 +61,15 @@ export default function Footer() {
           <p className="text-sm leading-relaxed text-gray-400">
             Cart N Buy Ltd is a UK-based online retailer supplying quality
             kitchenware, electricals, beauty tools, fitness gear, car accessories
-            and home & pet essentials, shipped directly to your door.
+            and home &amp; pet essentials, shipped directly to your door.
           </p>
+          <a
+            href="tel:+447882762880"
+            className="mt-3 flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+          >
+            <Phone size={14} className="text-blue" />
+            +44 7882762880
+          </a>
         </div>
 
         {/* Shop categories - all 8 */}
@@ -89,19 +114,29 @@ export default function Footer() {
           <p className="mb-3 text-sm text-gray-400">
             Get exclusive offers and new arrivals straight to your inbox.
           </p>
-          <form className="flex overflow-hidden rounded-lg border border-white/20" onSubmit={(e) => e.preventDefault()}>
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="w-full bg-transparent px-3 py-2.5 text-xs text-white outline-none placeholder:text-gray-500"
-            />
-            <button
-              type="submit"
-              className="shrink-0 bg-blue px-4 text-xs font-bold text-white transition-colors hover:bg-blue/80"
-            >
-              Join
-            </button>
-          </form>
+          {subStatus === "done" ? (
+            <div className="rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-400">
+              ✅ Thanks! You&apos;re subscribed.
+            </div>
+          ) : (
+            <form className="flex overflow-hidden rounded-lg border border-white/20" onSubmit={handleSubscribe}>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Your email address"
+                className="w-full bg-transparent px-3 py-2.5 text-xs text-white outline-none placeholder:text-gray-500"
+              />
+              <button
+                type="submit"
+                disabled={subStatus === "loading"}
+                className="shrink-0 bg-blue px-4 text-xs font-bold text-white transition-colors hover:bg-blue/80 disabled:opacity-60"
+              >
+                {subStatus === "loading" ? "..." : "Join"}
+              </button>
+            </form>
+          )}
           <p className="mt-2 text-[11px] text-gray-500">No spam, unsubscribe anytime.</p>
         </div>
       </div>

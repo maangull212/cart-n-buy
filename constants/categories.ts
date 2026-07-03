@@ -1,6 +1,7 @@
 export interface SubCategory {
   id: string;
   label: string;
+  links?: string[];
 }
 
 export interface Category {

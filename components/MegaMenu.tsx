@@ -19,7 +19,25 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
   
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
   const [userName, setUserName] = useState<string | null>(null);
-  const maxPrice = Number(searchParams.get("price") ?? 100);
+  
+  const urlPrice = Number(searchParams.get("price") ?? 100);
+  const [localPrice, setLocalPrice] = useState(urlPrice);
+
+  useEffect(() => {
+    setLocalPrice(urlPrice);
+  }, [urlPrice]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (localPrice !== urlPrice) {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("price", String(localPrice));
+        const targetPath = pathname.startsWith("/shop") ? pathname : "/shop";
+        router.push(`${targetPath}?${params.toString()}`);
+      }
+    }, 400); // Debounce router pushes by 400ms
+    return () => clearTimeout(timer);
+  }, [localPrice, urlPrice, pathname, searchParams, router]);
 
   useEffect(() => {
     try {
@@ -27,14 +45,6 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
       if (stored) setUserName(JSON.parse(stored).name);
     } catch {}
   }, [isOpen]); // re-check whenever menu opens
-
-  const handlePriceChange = (value: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("price", String(value));
-    // If not on shop page, navigate there
-    const targetPath = pathname.startsWith("/shop") ? pathname : "/shop";
-    router.push(`${targetPath}?${params.toString()}`);
-  };
 
   // Close menu on escape key
   useEffect(() => {
@@ -138,17 +148,23 @@ export default function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                 min={0}
                 max={100}
                 step={1}
-                value={maxPrice}
-                onChange={(e) => handlePriceChange(Number(e.target.value))}
+                value={localPrice}
+                onChange={(e) => setLocalPrice(Number(e.target.value))}
                 aria-label="Maximum price"
               />
               <div className="mt-2 flex items-center justify-between text-xs text-gray-500">
                 <span>£0</span>
                 <span className="rounded bg-cream px-2 py-1 font-semibold text-navy">
-                  Up to £{maxPrice}
+                  Up to £{localPrice}
                 </span>
                 <span>£100</span>
               </div>
+              <button 
+                onClick={onClose}
+                className="mt-4 w-full rounded-lg bg-blue py-2 text-xs font-bold text-white transition-colors hover:bg-navy"
+              >
+                View Products
+              </button>
             </li>
           </ul>
         </div>
